@@ -1,0 +1,28 @@
+# -------- Build stage --------
+FROM golang:1.25.1 AS builder
+
+WORKDIR /app
+
+# Copy go mod files first (better caching)
+COPY go.mod go.sum ./
+RUN go mod download
+
+# Copy the rest of the source code
+COPY . .
+
+# Build from the correct directory
+WORKDIR /app/cmd/api
+RUN go build -o server
+
+# -------- Runtime stage --------
+FROM alpine:latest
+
+WORKDIR /app
+
+# Copy binary from builder
+COPY --from=builder /app/cmd/api/server .
+
+# Optional: expose API port (adjust if needed)
+EXPOSE 8080
+
+CMD ["./server"]
