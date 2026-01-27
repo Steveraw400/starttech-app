@@ -4,13 +4,11 @@
   "version": "0.0.0",
   "type": "module",
  
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "test": "echo 'No tests yet' && exit 0",
-    "lint": "eslint .",
-    "preview": "vite preview"
+ "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
+
 
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
